@@ -1,0 +1,31 @@
+{
+  "name": "buybacklinks",
+  "version": "1.0.0",
+  "description": "List your AI tool or SaaS on free directories that fit it, and follow every verified backlink",
+  "author": {
+    "name": "BuyBacklinks",
+    "email": "contact@buybacklinks.dev",
+    "url": "https://buybacklinks.dev"
+  },
+  "homepage": "https://buybacklinks.dev/agents",
+  "repository": "https://github.com/agentic-seo/buybacklinks-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "backlinks",
+    "directory-submission",
+    "mcp"
+  ],
+  "mcpServers": {
+    "buybacklinks": {
+      "type": "http",
+      "url": "https://buybacklinks.dev/api/mcp"
+    }
+  },
+  "privacyPolicyUrl": "https://buybacklinks.dev/privacy-policy",
+  "network": {
+    "hosts": [
+      "buybacklinks.dev"
+    ]
+  }
+}

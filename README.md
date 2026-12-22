@@ -6,7 +6,7 @@ Get your AI tool or SaaS listed on free directories that fit it, from Claude, Ch
 
 Your agent reads your site, adds the product, orders listings with the credits you have, follows each one and answers what directories ask. BuyBacklinks confirms every listing with a screenshot and charges one credit per verified listing. Your agent can never pay: buying credits always ends on a page you open yourself.
 
-This repository is maintained by [BuyBacklinks](https://buybacklinks.dev). The server is hosted, so there is nothing to run. Here you find the setup instructions, the registry manifest, the Agent Skill and the command line.
+This repository is maintained by [BuyBacklinks](https://buybacklinks.dev). The server is hosted, so there is nothing to run. Here you find the setup instructions, a Claude Code plugin with slash commands, the Agent Skill and the command line.
 
 | | |
 |---|---|
@@ -21,11 +21,20 @@ Create API keys in [Settings](https://buybacklinks.dev/app/settings), under AI a
 
 ### Claude Code
 
+The plugin adds the MCP server, the skill and the [slash commands](#slash-commands). In Claude Code, run:
+
+```
+/plugin marketplace add agentic-seo/buybacklinks-mcp
+/plugin install buybacklinks@buybacklinks
+```
+
+Or add only the MCP server, from your terminal:
+
 ```sh
 claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp
 ```
 
-Then type `/mcp` in Claude Code, choose buybacklinks and sign in.
+Either way, type `/mcp` in Claude Code, choose buybacklinks and sign in.
 
 ### Claude on the web and desktop
 
@@ -64,6 +73,18 @@ We test with Claude Code and our command line. The other clients connect through
 - "Add yourtool.ai to BuyBacklinks and tell me how well it fits the directories."
 - "Order up to 50 listings for YourTool with my credits, at most 10 a day."
 - "Which directories asked questions about YourTool? Draft answers for me to check."
+
+## Slash commands
+
+They come with the Claude Code plugin.
+
+| Command | What it does |
+|---|---|
+| `/buybacklinks:submit <domain> [number]` | Add a product and order listings with your credits. Asks before it orders |
+| `/buybacklinks:trial <domain>` | The free one-directory trial, once per member |
+| `/buybacklinks:orders [order ID]` | Your orders, or one order's listings with their URLs |
+| `/buybacklinks:questions [product]` | Draft answers to what directories ask, and send them once you approve |
+| `/buybacklinks:dr <domain>` | A website's Domain Rating, free |
 
 ## Tools
 
@@ -115,7 +136,7 @@ We test with Claude Code and our command line. The other clients connect through
 
 ## Agent Skill
 
-[`skills/buybacklinks/SKILL.md`](skills/buybacklinks/SKILL.md) tells an agent when to use BuyBacklinks, the usual flow and the rules about money. For Claude Code:
+[`skills/buybacklinks/SKILL.md`](skills/buybacklinks/SKILL.md) tells an agent when to use BuyBacklinks, the usual flow and the rules about money. The Claude Code plugin includes it. To install the skill alone:
 
 ```sh
 mkdir -p ~/.claude/skills/buybacklinks
@@ -124,7 +145,7 @@ curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybackl
 
 ## Command line
 
-One file without dependencies, for Node 20 or newer:
+[One file](cli/buybacklinks.mjs) without dependencies, for Node 20 or newer:
 
 ```sh
 npx github:agentic-seo/buybacklinks-mcp help
@@ -138,5 +159,6 @@ Add `--json` to any command for machine-readable output. In scripts and CI, set 
 - [Guide for agents](https://buybacklinks.dev/agents)
 - [REST API description (OpenAPI)](https://buybacklinks.dev/openapi.json)
 - [Pricing](https://buybacklinks.dev/pricing)
+- [Privacy](https://buybacklinks.dev/privacy-policy)
 
 The files here are [MIT licensed](LICENSE). The hosted service has its own [terms](https://buybacklinks.dev/terms-of-service).

@@ -1,0 +1,13 @@
+{
+  "name": "buybacklinks",
+  "description": "The official BuyBacklinks plugin for Claude Code",
+  "owner": { "name": "BuyBacklinks", "email": "contact@buybacklinks.dev" },
+  "plugins": [
+    {
+      "name": "buybacklinks",
+      "source": "./",
+      "description": "The BuyBacklinks MCP server, its skill and slash commands",
+      "category": "marketing"
+    }
+  ]
+}
