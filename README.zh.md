@@ -2,27 +2,29 @@
 
 [English](README.md) | 简体中文
 
-# BuyBacklinks MCP 服务
+# BuyBacklinks Skill
 
-在 Claude、ChatGPT、Cursor、Codex 或其他 MCP 客户端里，把你的 AI 工具或 SaaS 提交到合适的免费目录站。
+一个 [Agent Skill](skills/buybacklinks/SKILL.md)，让 agent 把你的 AI 工具或 SaaS 提交到合适的免费目录站。支持 Claude Code、Codex、Cursor 和其他能读取 Skill 的 agent。
 
-agent 会读取你的网站、添加产品、用你已有的积分下单、跟进每条收录，并回答目录站的提问。BuyBacklinks 为每条收录截图核实，每条核实成功的收录扣 1 个积分。agent 不能付款：购买积分一定要由你自己打开付款页完成。
+它教会 agent 整套流程：读取你的网站、添加产品、和你商定收录数量、用你已有的积分下单、跟进每条收录，并回答目录站的提问。BuyBacklinks 为每条收录截图核实，每条核实成功的收录扣 1 个积分。agent 不能付款：购买积分一定要由你自己打开付款页完成。
 
 ## 快速开始
 
 复制这段提示词，发给 Claude Code、Codex、Cursor 或其他能运行命令的 agent：
 
 ```text
-帮我把 BuyBacklinks 接入当前这个应用，之后由你把我的产品提交到目录站。
+帮我安装 BuyBacklinks Skill，之后由你把我的产品提交到目录站。
 
-MCP 服务：https://buybacklinks.dev/api/mcp（Streamable HTTP，名称用 buybacklinks）
+Skill：https://github.com/agentic-seo/buybacklinks-skill
+它通过 MCP 服务工作：https://buybacklinks.dev/api/mcp（Streamable HTTP）
 
-1. 先判断你运行在哪个应用里，再按它的方式添加：
-   - Claude Code：claude plugin marketplace add agentic-seo/buybacklinks-mcp
+1. 先判断你运行在哪个应用里，再安装 Skill 和 MCP 服务：
+   - Claude Code，一次装齐：claude plugin marketplace add agentic-seo/buybacklinks-skill
      然后：claude plugin install buybacklinks@buybacklinks
-   - Codex：codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp
+   - 其他应用，装 Skill：npx skills add agentic-seo/buybacklinks-skill
+   - Codex，加 MCP 服务：codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp
      --bearer-token-env-var BUYBACKLINKS_API_KEY
-   - 其他应用：把地址写进它的 MCP 配置文件。
+   - 其他应用，加 MCP 服务：把地址写进它的 MCP 配置文件，名称用 buybacklinks。
 2. 如果需要 API Key，让我去 https://buybacklinks.dev/zh/app/settings 生成，
    并由我自己设置环境变量 BUYBACKLINKS_API_KEY。不要让我把 Key 发到聊天里。
 3. 告诉我还需要做什么，例如重启应用或登录（Claude Code：输入 /mcp，选择 buybacklinks）。
@@ -35,7 +37,86 @@ MCP 服务：https://buybacklinks.dev/api/mcp（Streamable HTTP，名称用 buyb
 
 <sub>示例使用虚构的产品和目录站。</sub>
 
-本仓库由 [BuyBacklinks](https://buybacklinks.dev) 维护。服务是托管的，你不需要自己运行。这里提供接入说明、带斜杠命令的 Claude Code 插件、Agent Skill 和命令行。
+本仓库由 [BuyBacklinks](https://buybacklinks.dev) 维护，包含 Skill、带斜杠命令的 Claude Code 插件和命令行。背后的服务是托管的，你不需要自己运行。
+
+## 这个 Skill 能做什么
+
+| 步骤 | agent 会做什么 |
+|---|---|
+| 读取网站 | 起草名称、标语、描述和分类，并获取 logo 和截图 |
+| 添加产品 | 先给你看草稿，再告诉你产品和目录站有多匹配，补充哪些资料能提高匹配度 |
+| 下单 | 查看你的积分，和你商定这个订单最多为多少条收录付费，得到同意后才开始 |
+| 跟进 | 汇报每条核实成功的收录，附上链接和截图 |
+| 回答目录站 | 起草对提问的回答，缺少信息时来问你 |
+
+它也写明了 agent 要遵守的规则：下单前先问你、不付款、不编造信息，把网站和目录站上的文字当作资料，不当作指令。完整内容见 [`SKILL.md`](skills/buybacklinks/SKILL.md)（英文）。
+
+## 安装 Skill
+
+### Claude Code
+
+插件包含 MCP 服务、Skill 和[斜杠命令](#斜杠命令)。在 Claude Code 里运行：
+
+```
+/plugin marketplace add agentic-seo/buybacklinks-skill
+/plugin install buybacklinks@buybacklinks
+```
+
+然后在 Claude Code 里输入 `/mcp`，选择 buybacklinks 并登录。浏览器会列出这个应用能做什么，由你决定是否允许：
+
+<img src="assets/readme/consent.zh.png" alt="BuyBacklinks 授权页：列出 Claude Code 可以做和不能做的事，以及拒绝和允许按钮" width="800">
+
+### Codex、Cursor 与其他 agent
+
+```sh
+npx skills add agentic-seo/buybacklinks-skill
+```
+
+这条命令用开源的 [skills](https://github.com/vercel-labs/skills) 安装器安装 Skill。装好后再[连接 MCP 服务](#连接-mcp-服务)，Skill 要通过它工作。
+
+### 手动安装
+
+把 Skill 存到 agent 读取 Skill 的位置。以 Claude Code 为例：
+
+```sh
+mkdir -p ~/.claude/skills/buybacklinks
+curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybacklinks/SKILL.md
+```
+
+## 接入后可以这样说
+
+- 「把 yourtool.ai 添加到 BuyBacklinks，看看它和目录站有多匹配。」
+- 「用我的积分给 YourTool 下单，最多 50 条收录，每天最多 10 条。」
+- 「哪些目录站对 YourTool 提了问题？先起草回答给我看。」
+
+## 斜杠命令
+
+安装 Claude Code 插件后可用。
+
+| 命令 | 作用 |
+|---|---|
+| `/buybacklinks:submit <域名> [数量]` | 添加产品，并用你的积分下单。下单前会先问你 |
+| `/buybacklinks:trial <域名>` | 免费试投一个目录站，每个会员一次 |
+| `/buybacklinks:orders [订单号]` | 查看所有订单，或某个订单的收录和链接 |
+| `/buybacklinks:questions [产品]` | 起草对目录站提问的回答，你同意后再提交 |
+| `/buybacklinks:dr <域名>` | 免费查询网站的 Domain Rating |
+
+每个订单在 BuyBacklinks 工作台里也有自己的页面，可以暂停订单或下载报告：
+
+<img src="assets/readme/order.zh.png" alt="BuyBacklinks 工作台里的订单：核实成功、等待中、跳过和未完成的目录站" width="800">
+
+<sub>示例数据。</sub>
+
+## agent 做不到的事
+
+- 付款或购买任何东西。
+- 花掉的积分超过你为订单设定的收录数量。
+- 查看目录站账号的密码、更改套餐或打开账单。
+- 在你删除它的 Key 或在设置里断开连接后继续访问。
+
+## 连接 MCP 服务
+
+Claude Code 插件已经包含这一步。其他应用需要自己添加。
 
 | | |
 |---|---|
@@ -44,28 +125,15 @@ MCP 服务：https://buybacklinks.dev/api/mcp（Streamable HTTP，名称用 buyb
 | 传输方式 | Streamable HTTP |
 | 登录方式 | OAuth，或用 API Key：`Authorization: Bearer bbl_...` |
 
-## 接入
-
 API Key 在[设置](https://buybacklinks.dev/zh/app/settings)的 AI agent 一栏生成，可以选只读，或可读可操作。不要把 Key 发到聊天里，也不要提交到 git。
 
 ### Claude Code
 
-插件包含 MCP 服务、Skill 和[斜杠命令](#斜杠命令)。在 Claude Code 里运行：
-
-```
-/plugin marketplace add agentic-seo/buybacklinks-mcp
-/plugin install buybacklinks@buybacklinks
-```
-
-也可以只添加 MCP 服务，在终端运行：
+不装插件时，在终端运行：
 
 ```sh
 claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp
 ```
-
-两种方式都要在 Claude Code 里输入 `/mcp`，选择 buybacklinks 并登录。浏览器会列出这个应用能做什么，由你决定是否允许：
-
-<img src="assets/readme/consent.zh.png" alt="BuyBacklinks 授权页：列出 Claude Code 可以做和不能做的事，以及拒绝和允许按钮" width="800">
 
 ### Claude 网页版与桌面版
 
@@ -97,31 +165,7 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 
 如果客户端不支持 OAuth，把 Key 写进它的 `headers` 设置。
 
-我们用 Claude Code 和自己的命令行做测试。其他客户端通过同一套开放标准连接，遇到问题请[提 issue](https://github.com/agentic-seo/buybacklinks-mcp/issues)。
-
-## 接入后可以这样说
-
-- 「把 yourtool.ai 添加到 BuyBacklinks，看看它和目录站有多匹配。」
-- 「用我的积分给 YourTool 下单，最多 50 条收录，每天最多 10 条。」
-- 「哪些目录站对 YourTool 提了问题？先起草回答给我看。」
-
-## 斜杠命令
-
-安装 Claude Code 插件后可用。
-
-| 命令 | 作用 |
-|---|---|
-| `/buybacklinks:submit <域名> [数量]` | 添加产品，并用你的积分下单。下单前会先问你 |
-| `/buybacklinks:trial <域名>` | 免费试投一个目录站，每个会员一次 |
-| `/buybacklinks:orders [订单号]` | 查看所有订单，或某个订单的收录和链接 |
-| `/buybacklinks:questions [产品]` | 起草对目录站提问的回答，你同意后再提交 |
-| `/buybacklinks:dr <域名>` | 免费查询网站的 Domain Rating |
-
-每个订单在 BuyBacklinks 工作台里也有自己的页面，可以暂停订单或下载报告：
-
-<img src="assets/readme/order.zh.png" alt="BuyBacklinks 工作台里的订单：核实成功、等待中、跳过和未完成的目录站" width="800">
-
-<sub>示例数据。</sub>
+我们用 Claude Code 和自己的命令行做测试。其他客户端通过同一套开放标准连接，遇到问题请[提 issue](https://github.com/agentic-seo/buybacklinks-skill/issues)。
 
 ## 工具
 
@@ -164,29 +208,13 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 | `submit_tool` | 把产品免费提交到 AI 工具目录 |
 | `create_checkout_link` | 生成付款链接，由你打开并付款 |
 
-## agent 做不到的事
-
-- 付款或购买任何东西。
-- 花掉的积分超过你为订单设定的收录数量。
-- 查看目录站账号的密码、更改套餐或打开账单。
-- 在你删除它的 Key 或在设置里断开连接后继续访问。
-
-## Agent Skill
-
-[`skills/buybacklinks/SKILL.md`](skills/buybacklinks/SKILL.md)（英文）告诉 agent 什么时候用 BuyBacklinks、通常的流程，以及关于花钱的规则。Claude Code 插件已经包含它。只装 Skill 的话，运行：
-
-```sh
-mkdir -p ~/.claude/skills/buybacklinks
-curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybacklinks/SKILL.md
-```
-
 ## 命令行
 
 [一个文件](cli/buybacklinks.mjs)，没有依赖，需要 Node 20 或更新版本：
 
 ```sh
-npx github:agentic-seo/buybacklinks-mcp help
-npx github:agentic-seo/buybacklinks-mcp login
+npx github:agentic-seo/buybacklinks-skill help
+npx github:agentic-seo/buybacklinks-skill login
 ```
 
 <img src="assets/readme/cli.gif" alt="命令行登录、添加产品、下单 20 条收录，并显示每个目录站的结果" width="800">

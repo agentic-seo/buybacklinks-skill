@@ -8,6 +8,6 @@
   "files": ["cli"],
   "engines": { "node": ">=20" },
   "homepage": "https://buybacklinks.dev/agents",
-  "repository": { "type": "git", "url": "git+https://github.com/agentic-seo/buybacklinks-mcp.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/agentic-seo/buybacklinks-skill.git" },
   "license": "MIT"
 }
