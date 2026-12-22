@@ -1,0 +1,142 @@
+<img src="assets/logo.png" alt="BuyBacklinks" width="72">
+
+# BuyBacklinks MCP server
+
+Get your AI tool or SaaS listed on free directories that fit it, from Claude, ChatGPT, Cursor, Codex or any other MCP client.
+
+Your agent reads your site, adds the product, orders listings with the credits you have, follows each one and answers what directories ask. BuyBacklinks confirms every listing with a screenshot and charges one credit per verified listing. Your agent can never pay: buying credits always ends on a page you open yourself.
+
+This repository is maintained by [BuyBacklinks](https://buybacklinks.dev). The server is hosted, so there is nothing to run. Here you find the setup instructions, the registry manifest, the Agent Skill and the command line.
+
+| | |
+|---|---|
+| MCP server | `https://buybacklinks.dev/api/mcp` |
+| Free tools, no account | `https://buybacklinks.dev/api/mcp/public` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth, or an API key as `Authorization: Bearer bbl_...` |
+
+## Connect
+
+Create API keys in [Settings](https://buybacklinks.dev/app/settings), under AI agents. A key can be read only, or read and act. Keep it out of chats and out of git.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp
+```
+
+Then type `/mcp` in Claude Code, choose buybacklinks and sign in.
+
+### Claude on the web and desktop
+
+Open Settings, then Connectors, and add a custom connector with the address `https://buybacklinks.dev/api/mcp`. Sign in and allow the connection.
+
+### ChatGPT
+
+Where your plan allows custom connectors, add one with the same address, choose OAuth and sign in.
+
+### Codex
+
+```sh
+export BUYBACKLINKS_API_KEY=bbl_your_key
+codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
+  --bearer-token-env-var BUYBACKLINKS_API_KEY
+```
+
+### Cursor and other clients
+
+```json
+{
+  "mcpServers": {
+    "buybacklinks": {
+      "url": "https://buybacklinks.dev/api/mcp"
+    }
+  }
+}
+```
+
+If your client does not support OAuth, add your key in its `headers` setting.
+
+We test with Claude Code and our command line. The other clients connect through the same open standard; [open an issue](https://github.com/agentic-seo/buybacklinks-mcp/issues) if one gives you trouble.
+
+## Then ask your agent
+
+- "Add yourtool.ai to BuyBacklinks and tell me how well it fits the directories."
+- "Order up to 50 listings for YourTool with my credits, at most 10 a day."
+- "Which directories asked questions about YourTool? Draft answers for me to check."
+
+## Tools
+
+### Free, without an account
+
+| Tool | What it does |
+|---|---|
+| `check_domain_rating` | A domain's Ahrefs Domain Rating, backlinks and referring domains |
+| `read_site` | Read a product's website and draft its details |
+| `get_site_read` | The draft, once the read is ready |
+| `search_tools` | Search the BuyBacklinks AI tool directory |
+| `get_tool` | One tool of that directory |
+| `get_pricing` | Credits and plans |
+
+### Read your account
+
+| Tool | What it does |
+|---|---|
+| `get_account` | Your credits, unused plans and subscription |
+| `list_products` | Your products, with how well they fit the directories |
+| `get_product` | One product: review, fit, the details that would raise it |
+| `list_orders` | Your orders |
+| `get_order` | One order: each directory's result, listing URL and screenshot |
+| `list_questions` | What directories ask about a product |
+| `list_listings` | Every directory that lists a product |
+| `list_directory_accounts` | Directory accounts made for a product, without passwords |
+| `get_tool_listing` | A product's listing on the AI tool directory |
+
+### Act for you
+
+| Tool | What it does |
+|---|---|
+| `create_product` | Add a product, from its website's read |
+| `update_product_details` | Fill in details directories ask for |
+| `start_trial` | The free one-directory trial, once per member |
+| `create_order` | Order listings with your credits, up to the number you agreed |
+| `set_order_pace` | Pause, resume or limit an order |
+| `end_order` | End an order early; unspent credits come back |
+| `answer_questions` | Answer directories' own questions |
+| `submit_tool` | List a product free on the AI tool directory |
+| `create_checkout_link` | A payment link for you to open and pay |
+
+## What an agent can't do
+
+- Pay or buy anything.
+- Spend more credits than the number of listings you set for an order.
+- See the passwords of your directory accounts, change your plan or open billing.
+- Keep access after you remove its key or disconnect it in Settings.
+
+## Agent Skill
+
+[`skills/buybacklinks/SKILL.md`](skills/buybacklinks/SKILL.md) tells an agent when to use BuyBacklinks, the usual flow and the rules about money. For Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills/buybacklinks
+curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybacklinks/SKILL.md
+```
+
+## Command line
+
+One file without dependencies, for Node 20 or newer:
+
+```sh
+npx github:agentic-seo/buybacklinks-mcp help
+npx github:agentic-seo/buybacklinks-mcp login
+```
+
+Add `--json` to any command for machine-readable output. In scripts and CI, set `BUYBACKLINKS_API_KEY` instead of signing in.
+
+## Links
+
+- [Guide for agents](https://buybacklinks.dev/agents)
+- [REST API description (OpenAPI)](https://buybacklinks.dev/openapi.json)
+- [Pricing](https://buybacklinks.dev/pricing)
+
+The files here are [MIT licensed](LICENSE). The hosted service has its own [terms](https://buybacklinks.dev/terms-of-service).

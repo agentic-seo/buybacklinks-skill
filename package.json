@@ -1,0 +1,13 @@
+{
+  "name": "buybacklinks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Command line for BuyBacklinks: list your AI tool or SaaS on free directories that fit it",
+  "type": "module",
+  "bin": { "buybacklinks": "bin/buybacklinks.mjs" },
+  "files": ["bin"],
+  "engines": { "node": ">=20" },
+  "homepage": "https://buybacklinks.dev/agents",
+  "repository": { "type": "git", "url": "git+https://github.com/agentic-seo/buybacklinks-mcp.git" },
+  "license": "MIT"
+}
