@@ -72,7 +72,7 @@ Skill：https://github.com/agentic-seo/buybacklinks-skill
 npx skills add agentic-seo/buybacklinks-skill
 ```
 
-这条命令用开源的 [skills](https://github.com/vercel-labs/skills) 安装器安装 Skill。装好后再[连接 MCP 服务](#连接-mcp-服务)，Skill 要通过它工作。
+这条命令用开源的 [skills](https://github.com/vercel-labs/skills) 安装器安装 Skill。[命令行](#命令行)也包含在内，登录一次后 agent 就能直接开始。如果你的应用支持 MCP，建议再[连接 MCP 服务](#连接-mcp-服务)。
 
 ### 手动安装
 
@@ -210,7 +210,7 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 
 ## 命令行
 
-[一个文件](cli/buybacklinks.mjs)，没有依赖，需要 Node 20 或更新版本：
+[一个文件](skills/buybacklinks/scripts/buybacklinks.mjs)，没有依赖，需要 Node 20 或更新版本：
 
 ```sh
 npx github:agentic-seo/buybacklinks-skill help

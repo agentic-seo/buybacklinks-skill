@@ -1,0 +1,22 @@
+{
+  "name": "@agentic-seo/buybacklinks",
+  "version": "1.0.0",
+  "description": "List your AI tool or SaaS on free directories that fit it, and follow every verified backlink, from the command line",
+  "keywords": ["backlinks", "seo", "directory-submission", "cli", "ai-agents"],
+  "author": "BuyBacklinks (https://buybacklinks.dev)",
+  "license": "MIT",
+  "homepage": "https://buybacklinks.dev/agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentic-seo/buybacklinks-skill.git",
+    "directory": "npm"
+  },
+  "type": "module",
+  "bin": { "buybacklinks": "buybacklinks.mjs" },
+  "files": ["buybacklinks.mjs"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "prepack": "cp ../skills/buybacklinks/scripts/buybacklinks.mjs ../LICENSE ."
+  }
+}

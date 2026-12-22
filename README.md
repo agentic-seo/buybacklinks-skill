@@ -73,7 +73,7 @@ Then type `/mcp` in Claude Code, choose buybacklinks and sign in. Your browser s
 npx skills add agentic-seo/buybacklinks-skill
 ```
 
-This installs the skill with the open [skills](https://github.com/vercel-labs/skills) installer. Then [connect the MCP server](#connect-the-mcp-server), which the skill works through.
+This installs the skill with the open [skills](https://github.com/vercel-labs/skills) installer. The [command line](#command-line) comes with it, so your agent can start right away: sign in once and it is ready. If your app supports MCP, [connect the MCP server](#connect-the-mcp-server) as well.
 
 ### By hand
 
@@ -211,7 +211,7 @@ We test with Claude Code and our command line. The other clients connect through
 
 ## Command line
 
-[One file](cli/buybacklinks.mjs) without dependencies, for Node 20 or newer:
+[One file](skills/buybacklinks/scripts/buybacklinks.mjs) without dependencies, for Node 20 or newer:
 
 ```sh
 npx github:agentic-seo/buybacklinks-skill help
