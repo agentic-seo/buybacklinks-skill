@@ -1,5 +1,7 @@
 <img src="assets/logo.png" alt="BuyBacklinks" width="72">
 
+English | [简体中文](README.zh.md)
+
 # BuyBacklinks MCP server
 
 Get your AI tool or SaaS listed on free directories that fit it, from Claude, ChatGPT, Cursor, Codex or any other MCP client.
