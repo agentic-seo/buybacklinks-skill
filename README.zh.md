@@ -213,15 +213,15 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 [一个文件](skills/buybacklinks/scripts/buybacklinks.mjs)，没有依赖，需要 Node 20 或更新版本：
 
 ```sh
-npx github:agentic-seo/buybacklinks-skill help
-npx github:agentic-seo/buybacklinks-skill login
+npx @agentic-seo/buybacklinks help
+npx @agentic-seo/buybacklinks login
 ```
 
 <img src="assets/readme/cli.gif" alt="命令行登录、添加产品、下单 20 条收录，并显示每个目录站的结果" width="800">
 
 <sub>示例数据，ID 已缩短。</sub>
 
-任何命令加上 `--json` 都会输出机器可读的结果。在脚本和 CI 里，设置 `BUYBACKLINKS_API_KEY` 即可，不用登录。
+想直接用 `buybacklinks` 命令，可以运行 `npm install -g @agentic-seo/buybacklinks` 安装。任何命令加上 `--json` 都会输出机器可读的结果。在脚本和 CI 里，设置 `BUYBACKLINKS_API_KEY` 即可，不用登录。
 
 ## 链接
 

@@ -15,7 +15,7 @@ Prefer the MCP server; use the REST API or the CLI where MCP is not available.
   - Claude Code: `claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp`
   - Codex: `codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp --bearer-token-env-var BUYBACKLINKS_API_KEY`
 - REST: `https://buybacklinks.dev/api/v1`, described at `https://buybacklinks.dev/openapi.json`. Every answer is `{"ok": true, "data": ...}` or `{"ok": false, "code": "...", "hint": "..."}`.
-- CLI (Node 20+), for when MCP is not available: run `node scripts/buybacklinks.mjs help` from this skill's folder. If the skill came without that file, get it with `curl -fsSLO https://buybacklinks.dev/agents/buybacklinks.mjs`. The user signs in once with `login` (it opens their browser) or sets `BUYBACKLINKS_API_KEY`; add `--json` for machine output. `call <operation> --input '{...}'` runs any operation below.
+- CLI (Node 20+), for when MCP is not available: run `node scripts/buybacklinks.mjs help` from this skill's folder. If the skill came without that file, use `npx --yes @agentic-seo/buybacklinks help`. The user signs in once with `login` (it opens their browser) or sets `BUYBACKLINKS_API_KEY`; add `--json` for machine output. `call <operation> --input '{...}'` runs any operation below.
 - API keys (`bbl_...`) are made by the member at https://buybacklinks.dev/app/settings under AI agents, read only or read and act. Never ask the user to paste a key into the chat if the client can hold it in its configuration or an environment variable (`BUYBACKLINKS_API_KEY`).
 
 ## Usual flow

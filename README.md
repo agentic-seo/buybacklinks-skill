@@ -214,15 +214,15 @@ We test with Claude Code and our command line. The other clients connect through
 [One file](skills/buybacklinks/scripts/buybacklinks.mjs) without dependencies, for Node 20 or newer:
 
 ```sh
-npx github:agentic-seo/buybacklinks-skill help
-npx github:agentic-seo/buybacklinks-skill login
+npx @agentic-seo/buybacklinks help
+npx @agentic-seo/buybacklinks login
 ```
 
 <img src="assets/readme/cli.gif" alt="The command line signs in, adds a product, orders 20 listings and shows the result of each directory" width="800">
 
 <sub>Sample data, with shortened IDs.</sub>
 
-Add `--json` to any command for machine-readable output. In scripts and CI, set `BUYBACKLINKS_API_KEY` instead of signing in.
+To get a plain `buybacklinks` command, install it with `npm install -g @agentic-seo/buybacklinks`. Add `--json` to any command for machine-readable output. In scripts and CI, set `BUYBACKLINKS_API_KEY` instead of signing in.
 
 ## Links
 
