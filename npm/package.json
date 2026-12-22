@@ -1,6 +1,6 @@
 {
   "name": "@agentic-seo/buybacklinks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "List your AI tool or SaaS on free directories that fit it, and follow every verified backlink, from the command line",
   "keywords": ["backlinks", "seo", "directory-submission", "cli", "ai-agents"],
   "author": "BuyBacklinks (https://buybacklinks.dev)",

@@ -188,7 +188,7 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 | `list_products` | 你的产品，以及它们和目录站的匹配度 |
 | `get_product` | 单个产品的审核状态、匹配度，以及补充哪些资料能提高匹配度 |
 | `list_orders` | 你的订单 |
-| `get_order` | 单个订单里每个目录站的结果、收录链接和截图 |
+| `get_order` | 单个订单的进度，以及已投递目录站的结果、收录链接和截图 |
 | `list_questions` | 目录站对产品提出的问题 |
 | `list_listings` | 收录了某个产品的所有目录站 |
 | `list_directory_accounts` | 为产品注册的目录站账号，不含密码 |

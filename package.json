@@ -1,6 +1,6 @@
 {
   "name": "buybacklinks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Command line for BuyBacklinks: list your AI tool or SaaS on free directories that fit it",
   "type": "module",

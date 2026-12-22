@@ -20,7 +20,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const EXIT = { ok: 0, refused: 1, usage: 2, login: 3 };
 
 class Refused extends Error {
@@ -374,6 +374,7 @@ function showOrder(o) {
       { title: 'STATUS', get: (d) => d.status },
       { title: 'LISTING', get: (d) => d.listingUrl || '', max: 50 },
     ]);
+  if (o.counts) line(`  ${o.counts.waiting ?? 0} waiting`, `${o.counts.skipped ?? 0} skipped`);
   if (o.questions?.length) {
     console.log(`\n${o.questions.length} questions wait for you (buybacklinks questions ${o.productId}).`);
   }
@@ -529,7 +530,7 @@ const commands = {
       for (const x of q.questions) {
         line(`${x.question || x.field}`, `(${x.kind}; answer with ${x.answerWith})`);
         if (x.options) line(`  options: ${x.options.map((o) => o.value).join(', ')}`);
-        line(`  asked by ${x.directories.map((d) => `${d.directory}:${d.field}`).join(', ')}`);
+        if (x.directories?.length) line(`  asked by ${x.directories.map((d) => `${d.directory}:${d.field}`).join(', ')}`);
       }
     });
   },

@@ -189,7 +189,7 @@ We test with Claude Code and our command line. The other clients connect through
 | `list_products` | Your products, with how well they fit the directories |
 | `get_product` | One product: review, fit, the details that would raise it |
 | `list_orders` | Your orders |
-| `get_order` | One order: each directory's result, listing URL and screenshot |
+| `get_order` | One order: its progress, and the result, listing URL and screenshot where it was submitted |
 | `list_questions` | What directories ask about a product |
 | `list_listings` | Every directory that lists a product |
 | `list_directory_accounts` | Directory accounts made for a product, without passwords |

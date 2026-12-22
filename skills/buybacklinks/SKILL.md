@@ -5,7 +5,7 @@ description: Get an AI tool, SaaS or website listed on free directories that fit
 
 # BuyBacklinks
 
-BuyBacklinks (https://buybacklinks.dev) submits a product to free directories that fit it, confirms each listing with a screenshot, and charges one credit per verified listing, when the order ends. A skipped or failed directory, or one that listed the product before, costs nothing.
+BuyBacklinks (https://buybacklinks.dev) submits a product to free directories that fit it, confirms each listing with a screenshot, and charges one credit per verified listing, when the order ends (5 for a new directory from the member's own list). Verified means the listing was found on the directory, or the directory confirmed it by email or on its page; `listingUrl` is there once the page itself was found. A skipped or failed directory, or one that listed the product before, costs nothing.
 
 ## Connect
 
@@ -23,7 +23,7 @@ Prefer the MCP server; use the REST API or the CLI where MCP is not available.
 1. `read_site` with the product's domain, then `get_site_read` every few seconds until `status` is `ready`. It drafts the name, tagline, descriptions, category and tags and takes the logo and screenshots.
 2. Show the draft to the user; then `create_product` with the `readId` and only the fields to change. (Or `start_trial` with the `readId`: one free directory, once per member.)
 3. `get_account` for the credits available. Agree the number of listings with the user, then `create_order` with `plan: "credits"` and that `quantity`. Ask before ordering.
-4. Follow with `get_order`: each directory's status, listing URL and screenshot. Report verified listings with their URLs.
+4. Follow with `get_order`: the status, listing URL and screenshot at each directory the order has submitted to; queued and skipped ones are only counted. Report verified listings with their URLs. `submitted` means the directory is still reviewing, often for days or weeks: never submit again.
 5. When an order has `questions`: a question with `answerWith: "update_product_details"` is a product fact (company name, phone...); the others are a directory's own question, answered with `answer_questions` per directory and field. Ask the user when unsure; never invent facts.
 
 ## Money
