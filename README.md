@@ -8,6 +8,10 @@ Get your AI tool or SaaS listed on free directories that fit it, from Claude, Ch
 
 Your agent reads your site, adds the product, orders listings with the credits you have, follows each one and answers what directories ask. BuyBacklinks confirms every listing with a screenshot and charges one credit per verified listing. Your agent can never pay: buying credits always ends on a page you open yourself.
 
+<img src="assets/readme/chat.gif" alt="An example chat: the agent reads yourtool.ai, adds it, asks before ordering 20 listings, and reports the verified ones the next day" width="800">
+
+<sub>An example with a made-up product and sample directories.</sub>
+
 This repository is maintained by [BuyBacklinks](https://buybacklinks.dev). The server is hosted, so there is nothing to run. Here you find the setup instructions, a Claude Code plugin with slash commands, the Agent Skill and the command line.
 
 | | |
@@ -36,7 +40,9 @@ Or add only the MCP server, from your terminal:
 claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp
 ```
 
-Either way, type `/mcp` in Claude Code, choose buybacklinks and sign in.
+Either way, type `/mcp` in Claude Code, choose buybacklinks and sign in. Your browser shows what the app may do, and you decide:
+
+<img src="assets/readme/consent.png" alt="The BuyBacklinks sign-in page: what Claude Code will and will not be able to do, with Deny and Allow buttons" width="800">
 
 ### Claude on the web and desktop
 
@@ -87,6 +93,12 @@ They come with the Claude Code plugin.
 | `/buybacklinks:orders [order ID]` | Your orders, or one order's listings with their URLs |
 | `/buybacklinks:questions [product]` | Draft answers to what directories ask, and send them once you approve |
 | `/buybacklinks:dr <domain>` | A website's Domain Rating, free |
+
+Every order also has its page in your BuyBacklinks workspace, where you can pause it or download a report:
+
+<img src="assets/readme/order.png" alt="An order in the BuyBacklinks workspace: verified, waiting, skipped and not completed directories" width="800">
+
+<sub>Sample data.</sub>
 
 ## Tools
 
@@ -153,6 +165,10 @@ curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybackl
 npx github:agentic-seo/buybacklinks-mcp help
 npx github:agentic-seo/buybacklinks-mcp login
 ```
+
+<img src="assets/readme/cli.gif" alt="The command line signs in, adds a product, orders 20 listings and shows the result of each directory" width="800">
+
+<sub>Sample data, with shortened IDs.</sub>
 
 Add `--json` to any command for machine-readable output. In scripts and CI, set `BUYBACKLINKS_API_KEY` instead of signing in.
 

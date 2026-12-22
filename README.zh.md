@@ -8,6 +8,10 @@
 
 agent 会读取你的网站、添加产品、用你已有的积分下单、跟进每条收录，并回答目录站的提问。BuyBacklinks 为每条收录截图核实，每条核实成功的收录扣 1 个积分。agent 不能付款：购买积分一定要由你自己打开付款页完成。
 
+<img src="assets/readme/chat.zh.gif" alt="示例对话：agent 读取 yourtool.ai、添加产品、下单 20 条收录前先询问，第二天汇报已核实的收录" width="800">
+
+<sub>示例使用虚构的产品和目录站。</sub>
+
 本仓库由 [BuyBacklinks](https://buybacklinks.dev) 维护。服务是托管的，你不需要自己运行。这里提供接入说明、带斜杠命令的 Claude Code 插件、Agent Skill 和命令行。
 
 | | |
@@ -36,7 +40,9 @@ API Key 在[设置](https://buybacklinks.dev/zh/app/settings)的 AI agent 一栏
 claude mcp add --transport http --scope user buybacklinks https://buybacklinks.dev/api/mcp
 ```
 
-两种方式都要在 Claude Code 里输入 `/mcp`，选择 buybacklinks 并登录。
+两种方式都要在 Claude Code 里输入 `/mcp`，选择 buybacklinks 并登录。浏览器会列出这个应用能做什么，由你决定是否允许：
+
+<img src="assets/readme/consent.zh.png" alt="BuyBacklinks 授权页：列出 Claude Code 可以做和不能做的事，以及拒绝和允许按钮" width="800">
 
 ### Claude 网页版与桌面版
 
@@ -87,6 +93,12 @@ codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp \
 | `/buybacklinks:orders [订单号]` | 查看所有订单，或某个订单的收录和链接 |
 | `/buybacklinks:questions [产品]` | 起草对目录站提问的回答，你同意后再提交 |
 | `/buybacklinks:dr <域名>` | 免费查询网站的 Domain Rating |
+
+每个订单在 BuyBacklinks 工作台里也有自己的页面，可以暂停订单或下载报告：
+
+<img src="assets/readme/order.zh.png" alt="BuyBacklinks 工作台里的订单：核实成功、等待中、跳过和未完成的目录站" width="800">
+
+<sub>示例数据。</sub>
 
 ## 工具
 
@@ -153,6 +165,10 @@ curl -fsSL https://buybacklinks.dev/agents/skill.md -o ~/.claude/skills/buybackl
 npx github:agentic-seo/buybacklinks-mcp help
 npx github:agentic-seo/buybacklinks-mcp login
 ```
+
+<img src="assets/readme/cli.gif" alt="命令行登录、添加产品、下单 20 条收录，并显示每个目录站的结果" width="800">
+
+<sub>示例数据，ID 已缩短。</sub>
 
 任何命令加上 `--json` 都会输出机器可读的结果。在脚本和 CI 里，设置 `BUYBACKLINKS_API_KEY` 即可，不用登录。
 
