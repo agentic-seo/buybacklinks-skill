@@ -8,6 +8,30 @@ Get your AI tool or SaaS listed on free directories that fit it, from Claude, Ch
 
 Your agent reads your site, adds the product, orders listings with the credits you have, follows each one and answers what directories ask. BuyBacklinks confirms every listing with a screenshot and charges one credit per verified listing. Your agent can never pay: buying credits always ends on a page you open yourself.
 
+## Quick start
+
+Copy this prompt and paste it into Claude Code, Codex, Cursor or another agent that can run commands:
+
+```text
+Connect BuyBacklinks to this app for me, so you can list my product on directories.
+
+MCP server: https://buybacklinks.dev/api/mcp (Streamable HTTP, name it "buybacklinks")
+
+1. Work out which app you are running in and add the server the way it expects:
+   - Claude Code: claude plugin marketplace add agentic-seo/buybacklinks-mcp
+     then: claude plugin install buybacklinks@buybacklinks
+   - Codex: codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp
+     --bearer-token-env-var BUYBACKLINKS_API_KEY
+   - Others: add the address to the app's MCP config file.
+2. If the app needs an API key, ask me to create one at https://buybacklinks.dev/app/settings
+   and to set BUYBACKLINKS_API_KEY myself. Never ask me to paste the key into this chat.
+3. Tell me what is left for me to do, such as restarting the app or signing in
+   (in Claude Code: /mcp, then buybacklinks).
+4. Once the tools show up, call get_account, tell me my credits, and ask which product to list.
+
+Never order without my clear yes, and never pay for me.
+```
+
 <img src="assets/readme/chat.gif" alt="An example chat: the agent reads yourtool.ai, adds it, asks before ordering 20 listings, and reports the verified ones the next day" width="800">
 
 <sub>An example with a made-up product and sample directories.</sub>

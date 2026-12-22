@@ -8,6 +8,29 @@
 
 agent 会读取你的网站、添加产品、用你已有的积分下单、跟进每条收录，并回答目录站的提问。BuyBacklinks 为每条收录截图核实，每条核实成功的收录扣 1 个积分。agent 不能付款：购买积分一定要由你自己打开付款页完成。
 
+## 快速开始
+
+复制这段提示词，发给 Claude Code、Codex、Cursor 或其他能运行命令的 agent：
+
+```text
+帮我把 BuyBacklinks 接入当前这个应用，之后由你把我的产品提交到目录站。
+
+MCP 服务：https://buybacklinks.dev/api/mcp（Streamable HTTP，名称用 buybacklinks）
+
+1. 先判断你运行在哪个应用里，再按它的方式添加：
+   - Claude Code：claude plugin marketplace add agentic-seo/buybacklinks-mcp
+     然后：claude plugin install buybacklinks@buybacklinks
+   - Codex：codex mcp add buybacklinks --url https://buybacklinks.dev/api/mcp
+     --bearer-token-env-var BUYBACKLINKS_API_KEY
+   - 其他应用：把地址写进它的 MCP 配置文件。
+2. 如果需要 API Key，让我去 https://buybacklinks.dev/zh/app/settings 生成，
+   并由我自己设置环境变量 BUYBACKLINKS_API_KEY。不要让我把 Key 发到聊天里。
+3. 告诉我还需要做什么，例如重启应用或登录（Claude Code：输入 /mcp，选择 buybacklinks）。
+4. 工具可用后，调用 get_account 告诉我有多少积分，再问我要提交哪个产品。
+
+没有我的明确同意不要下单，也不要替我付款。
+```
+
 <img src="assets/readme/chat.zh.gif" alt="示例对话：agent 读取 yourtool.ai、添加产品、下单 20 条收录前先询问，第二天汇报已核实的收录" width="800">
 
 <sub>示例使用虚构的产品和目录站。</sub>
